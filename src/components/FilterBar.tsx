@@ -11,7 +11,7 @@ export const FilterBar = ({ filters, onFilterChange, onReset }: FilterBarProps) 
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
       <div className="flex flex-wrap gap-4 items-end">
         {/* Role filter */}
-        <div className="flex-1 min-w-[200px]">
+        <div className="flex-1 min-w-50">
           <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
             Rôle
           </label>
@@ -29,7 +29,7 @@ export const FilterBar = ({ filters, onFilterChange, onReset }: FilterBarProps) 
         </div>
 
         {/* Department filter */}
-        <div className="flex-1 min-w-[200px]">
+        <div className="flex-1 min-w-50">
           <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
             Département
           </label>
@@ -47,7 +47,7 @@ export const FilterBar = ({ filters, onFilterChange, onReset }: FilterBarProps) 
         </div>
 
         {/* Status filter */}
-        <div className="flex-1 min-w-[200px]">
+        <div className="flex-1 min-w-50">
           <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
             Statut
           </label>
