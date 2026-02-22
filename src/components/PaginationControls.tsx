@@ -3,7 +3,6 @@ import type { PaginationControlsProps } from '../types';
 export const PaginationControls = ({
   currentPage,
   totalPages,
-  onPageChange,
   onFirstPage,
   onLastPage,
   onPreviousPage,
