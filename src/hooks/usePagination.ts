@@ -53,7 +53,7 @@ export const usePagination = (
       }
       prevTotalPagesRef.current = totalPages;
     }
-  }, [totalPages]); // Retirer currentPage des dépendances
+  }, [currentPage, totalPages]); // Retirer currentPage des dépendances
 
   return {
     currentPage,
