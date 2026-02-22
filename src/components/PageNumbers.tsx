@@ -30,7 +30,7 @@ export const PageNumbers = ({
           <button
             key={pageNumber}
             onClick={() => onPageChange(pageNumber)}
-            className={`min-w-[40px] px-3 py-2 rounded-lg font-semibold transition-all duration-200 ${
+            className={`min-w-10 px-3 py-2 rounded-lg font-semibold transition-all duration-200 ${
               isActive
                 ? 'bg-blue-500 text-white shadow-lg scale-110'
                 : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
