@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { SortField, SortDirection, SortConfig } from '../types';
+import type { SortField, SortConfig } from '../types';
 
 export const useSort = (initialField: SortField | null = null) => {
   const [sortConfig, setSortConfig] = useState<SortConfig>({
