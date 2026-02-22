@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { calculateTotalPages } from '../utils/helpers';
 
 export const usePagination = (
@@ -7,6 +7,7 @@ export const usePagination = (
 ) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(initialItemsPerPage);
+  const prevTotalPagesRef = useRef<number>(0);
 
   const totalPages = useMemo(
     () => calculateTotalPages(totalItems, itemsPerPage),
@@ -42,12 +43,17 @@ export const usePagination = (
     setCurrentPage(1); // Reset to first page
   }, []);
 
-  // Reset to first page when totalItems changes
-  useMemo(() => {
-    if (currentPage > totalPages && totalPages > 0) {
-      setCurrentPage(1);
+  // Reset to first page when totalPages changes and current page is out of bounds
+  useEffect(() => {
+    // Only reset if totalPages actually changed (not on initial render)
+    if (prevTotalPagesRef.current !== totalPages) {
+      if (currentPage > totalPages && totalPages > 0) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setCurrentPage(1);
+      }
+      prevTotalPagesRef.current = totalPages;
     }
-  }, [totalPages, currentPage]);
+  }, [totalPages]); // Retirer currentPage des dépendances
 
   return {
     currentPage,
